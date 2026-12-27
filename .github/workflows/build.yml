@@ -1,0 +1,44 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to publish the APK as a release
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Keep the models between builds
+        uses: actions/cache@v4
+        with:
+          path: downloads
+          key: models-${{ hashFiles('app/build.gradle.kts') }}
+          restore-keys: models-
+
+      - name: Test and build
+        run: sh ./gradlew testReleaseUnitTest assembleRelease --stacktrace
+
+      - name: Name the APK
+        run: mv app/build/outputs/apk/release/app-release.apk "mmeslay-1.0.${{ github.run_number }}.apk"
+
+      - name: Publish as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" mmeslay-*.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Mmeslay 1.0.${{ github.run_number }}" --notes "Install the .apk file below on your phone."

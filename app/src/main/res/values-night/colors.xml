@@ -1,0 +1,13 @@
+<resources>
+    <color name="background">#10131A</color>
+    <color name="surface">#191E28</color>
+    <color name="ink">#ECEFF6</color>
+    <color name="muted">#9CA6BA</color>
+    <color name="line">#3A4356</color>
+    <color name="accent">#8FB2F5</color>
+    <color name="accent_soft">#22304C</color>
+    <color name="on_accent">#0E1626</color>
+    <color name="record">#FF8A7A</color>
+    <color name="star">#F0C04A</color>
+    <color name="ripple">#33FFFFFF</color>
+</resources>
